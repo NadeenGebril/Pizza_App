@@ -7,32 +7,19 @@ class ProductViewAppBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(left: 24, right: 24),
-      child: AppBar(
-        backgroundColor: Color(ksecoundryColor),
-        leading: IconButton(
-          onPressed: () {
-            Navigator.pop(context);
-          },
-          icon: Icon(
-            Icons.arrow_back_rounded,
-            color: Color(kactiveColor),
-            size: 24,
-          ),
-          style: ButtonStyle(
-            shadowColor: WidgetStatePropertyAll(
-              const Color.fromARGB(207, 0, 0, 0),
-            ),
-            elevation: WidgetStatePropertyAll(4),
-            backgroundColor: WidgetStatePropertyAll(Color(kpraimaryColor)),
-          ),
-        ),
-        actions: [
+    return AppBar(
+      actionsPadding: EdgeInsets.only(right: 24),
+      leadingWidth: 100,
+      backgroundColor: Color(ksecoundryColor),
+      leading: Row(
+        children: [
+          SizedBox(width: 24),
           IconButton(
-            onPressed: () {},
+            onPressed: () {
+              Navigator.pop(context);
+            },
             icon: Icon(
-              Icons.favorite_border_outlined,
+              Icons.arrow_back_rounded,
               color: Color(kactiveColor),
               size: 24,
             ),
@@ -45,13 +32,30 @@ class ProductViewAppBar extends StatelessWidget {
             ),
           ),
         ],
-        title: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text('pizzas', style: Styles.black70_10),
-            Text('Pepperoni Blast', style: Styles.semiBoldBlack24),
-          ],
+      ),
+      actions: [
+        IconButton(
+          onPressed: () {},
+          icon: Icon(
+            Icons.favorite_border_outlined,
+            color: Color(kactiveColor),
+            size: 24,
+          ),
+          style: ButtonStyle(
+            shadowColor: WidgetStatePropertyAll(
+              const Color.fromARGB(207, 0, 0, 0),
+            ),
+            elevation: WidgetStatePropertyAll(4),
+            backgroundColor: WidgetStatePropertyAll(Color(kpraimaryColor)),
+          ),
         ),
+      ],
+      title: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Text('pizzas', style: Styles.black70_10),
+          Text('Pepperoni Blast', style: Styles.semiBoldBlack24),
+        ],
       ),
     );
   }

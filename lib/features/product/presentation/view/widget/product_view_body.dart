@@ -1,15 +1,11 @@
-import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
-import 'package:pizza_app/core/constants/colors.dart';
 import 'package:pizza_app/core/constants/dimentions.dart';
-import 'package:pizza_app/core/utils/assets.dart';
 import 'package:pizza_app/core/utils/styles.dart';
 import 'package:pizza_app/features/loading/presentation/view/loading_view.dart';
-import 'package:pizza_app/features/product/presentation/view/product_zoom_view.dart';
-import 'package:pizza_app/features/product/presentation/view/widget/add_button.dart';
-import 'package:pizza_app/features/product/presentation/view/widget/counter_button.dart';
 import 'package:pizza_app/features/product/presentation/view/widget/large_button.dart';
 import 'package:pizza_app/features/product/presentation/view/widget/meduim_button.dart';
+import 'package:pizza_app/features/product/presentation/view/widget/pizza_carousel.dart';
+import 'package:pizza_app/features/product/presentation/view/widget/price_info_row.dart';
 import 'package:pizza_app/features/product/presentation/view/widget/small_button.dart';
 
 class ProductViewBody extends StatefulWidget {
@@ -115,160 +111,6 @@ class _ProductViewBodyState extends State<ProductViewBody> {
             ],
           ),
         ),
-      ],
-    );
-  }
-}
-
-class PizzaCarousel extends StatefulWidget {
-  const PizzaCarousel({
-    super.key,
-    required this.avarageSizeOfcurrentItem,
-    required this.avarageSizeOfItems,
-  });
-  final double avarageSizeOfcurrentItem;
-  final double avarageSizeOfItems;
-  @override
-  State<PizzaCarousel> createState() => _PizzaCarouselState();
-}
-
-class _PizzaCarouselState extends State<PizzaCarousel> {
-  final List<String> pizza = [
-    AssetsData.pizzaOpition1,
-    AssetsData.pizzaOpition2,
-    AssetsData.pizzaOpition3,
-  ];
-
-  int _currentIndex = 0;
-
-  @override
-  Widget build(BuildContext context) {
-    return CarouselSlider.builder(
-      itemCount: pizza.length,
-      itemBuilder: (context, index, realIndex) {
-        double scale = index == _currentIndex
-            ? widget.avarageSizeOfcurrentItem
-            : widget.avarageSizeOfItems;
-
-        return Transform.scale(
-          scale: scale,
-          child: Stack(
-            children: [
-              Container(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(20),
-                  image: DecorationImage(
-                    image: AssetImage(pizza[index]),
-                    fit: BoxFit.contain,
-                  ),
-                ),
-              ),
-              Center(
-                child: RotatedBox(
-                  quarterTurns: -3,
-                  child: GestureDetector(
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        PageRouteBuilder(
-                          opaque: false,
-                          pageBuilder:
-                              (context, animation, secondaryAnimation) =>
-                                  ProductZoomWidget(
-                                    pizaa: pizza[index].toString(),
-                                  ),
-                          transitionsBuilder:
-                              (context, animation, secondaryAnimation, child) {
-                                return FadeTransition(
-                                  opacity: animation,
-                                  child: ScaleTransition(
-                                    scale: animation,
-                                    child: child,
-                                  ),
-                                );
-                              },
-                          transitionDuration: const Duration(milliseconds: 100),
-                        ),
-                      );
-                    },
-                    child: Icon(
-                      Icons.search_rounded,
-                      size: 50,
-                      color: Color(kpraimaryColor),
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        );
-      },
-      options: CarouselOptions(
-        enableInfiniteScroll: false,
-        height: 400,
-        aspectRatio: 1 / 1,
-        viewportFraction: 0.5,
-        enlargeCenterPage: false,
-        onPageChanged: (index, reason) {
-          setState(() {
-            _currentIndex = index;
-          });
-        },
-      ),
-    );
-  }
-}
-
-class PriceInfoRow extends StatefulWidget {
-  const PriceInfoRow({super.key});
-
-  @override
-  State<PriceInfoRow> createState() => _PriceInfoRowState();
-}
-
-class _PriceInfoRowState extends State<PriceInfoRow> {
-  int amount = 1;
-  double totalPrice = 17.99;
-
-  void add() {
-    setState(() {
-      amount++;
-      countTotalPrice();
-    });
-  }
-
-  void remove() {
-    setState(() {
-      if (amount > 1) amount--;
-      countTotalPrice();
-    });
-  }
-
-  void countTotalPrice() {
-    setState(() {
-      totalPrice = 17.99 * amount;
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceAround,
-      children: [
-        CounterButton(add: add, amount: amount, remove: remove),
-        Padding(
-          padding: const EdgeInsets.all(10),
-          child: SizedBox(
-            width: Dimensions.screenWidth(context) / 6,
-            child: Text(
-              '\$$totalPrice',
-              style: Styles.extraBoldBlack24,
-              overflow: TextOverflow.ellipsis,
-              maxLines: 2,
-            ),
-          ),
-        ),
-        AddButton(),
       ],
     );
   }
